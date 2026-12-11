@@ -46,7 +46,7 @@
         &tog L_MOU     &mo L_SPD05  &mo L_SPD2   &mo L_SPD4   &mo L_SPD6   &mkp MB4           &mmv_step MOVE_X(-(SV)) &mmv_step MOVE_Y(SV) &mmv_step MOVE_Y(-(SV)) &mmv_step MOVE_X(SV) &kp LG(LS(Z)) &none \
         &none          &none        &mkp RCLK    &mkp MCLK    &mkp LCLK    &mkp MB5           &mmv MOVE_LEFT      &mmv MOVE_DOWN      &mmv MOVE_UP      &mmv MOVE_RIGHT       &tog L_MOU    &mo L_ADJ \
         &none          &kp LG(Z)    &kp LG(X)    &kp LG(C)    &mkp MCLK    &kp LG(V)          &msc SCRL_LEFT      &msc SCRL_DOWN      &msc SCRL_UP      &msc SCRL_RIGHT       &none         &none \
-                                    &alt_mou LALT L_MOU &none &none                            &mkp LCLK           &mkp RCLK          &none
+                                    &kp LALT &none &none                                       &mkp LCLK           &mkp RCLK          &ctrl_mou RCTRL L_MOU
 
 /* TAPPING_TERM Corne Vial = 180 ms */
 / {
@@ -63,7 +63,10 @@
     /* Homerow : modificateur seulement si l'autre main ou un pouce est pressé.
      * require-prior-idle-ms : si une touche a été tapée dans les 200 ms précédentes,
      * le homerow reste une lettre. Pour un modificateur, marquer une pause avant de le tenir.
-     * Positions Corne 42 : gauche 0–5, 12–17, 24–29, 36–38 ; droite 6–11, 18–23, 30–35, 39–41. */
+     * Positions Corne 42 : gauche 0–5, 12–17, 24–29, 36–38 ; droite 6–11, 18–23, 30–35, 39–41.
+     * Triggers alignés sur le Sofle (KEYS_x + THUMBS) : main opposée + les 6 pouces.
+     * Non utilisés dans la base actuelle (homerow sans mods, Ctrl au pouce droit) ;
+     * conservés pour un éventuel retour des mod-taps. */
     cml: corne_mod_tap_left {
       compatible = "zmk,behavior-hold-tap";
       #binding-cells = <2>;
@@ -71,7 +74,7 @@
       tapping-term-ms = <180>;
       quick-tap-ms = <180>;
       require-prior-idle-ms = <200>;
-      hold-trigger-key-positions = <6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 39 40 41>;
+      hold-trigger-key-positions = <6 7 8 9 10 11 18 19 20 21 22 23 30 31 32 33 34 35 36 37 38 39 40 41>;
       bindings = <&kp>, <&kp>;
     };
 
@@ -82,7 +85,7 @@
       tapping-term-ms = <180>;
       quick-tap-ms = <180>;
       require-prior-idle-ms = <200>;
-      hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38>;
+      hold-trigger-key-positions = <0 1 2 3 4 5 12 13 14 15 16 17 24 25 26 27 28 29 36 37 38 39 40 41>;
       bindings = <&kp>, <&kp>;
     };
 
@@ -106,11 +109,14 @@
       bindings = <&mo>, <&kp>;
     };
 
-    /* K56 : hold LAlt, tap = toggle Mouse */
-    alt_mou: alt_or_mouse_toggle {
+    /* K41 (pouce droit extérieur) : hold Ctrl, tap = toggle Mouse.
+     * Ctrl seul est inoffensif sur macOS (contrairement à Alt/Cmd → MouseLess).
+     * hold-preferred : Ctrl immédiat dès qu'une autre touche est pressée
+     * (Ctrl+clic, Ctrl+lettre) ; tap seul < 180 ms = toggle. */
+    ctrl_mou: ctrl_or_mouse_toggle {
       compatible = "zmk,behavior-hold-tap";
       #binding-cells = <2>;
-      flavor = "balanced";
+      flavor = "hold-preferred";
       tapping-term-ms = <180>;
       quick-tap-ms = <180>;
       bindings = <&kp>, <&tog>;
@@ -205,9 +211,9 @@
       display-name = "Base";
       bindings = <
         &kp ESC        &kp Q        &kp W        &kp E        &kp R        &kp T              &kp Y        &kp U        &kp I         &kp O         &kp P            &kp BSPC
-        &kp TAB        &cml LCTRL A &cml LALT S  &cml LGUI D  &kp F        &kp G              &kp H        &kp J        &cmr RGUI K   &cmr RALT L   &cmr RCTRL SEMI  &mo L_ADJ
+        &kp TAB        &kp A        &kp S        &kp D        &kp F        &kp G              &kp H        &kp J        &kp K         &kp L         &kp SEMI         &mo L_ADJ
         &kp LSHFT      &kp Z        &kp X        &kp C        &kp V        &kp B              &kp N        &kp M        &kp COMMA     &kp DOT       &kp FSLH         &kp RSHFT
-                                    &alt_mou LALT L_MOU &kp LGUI &clt L_SYM RET                  &clt_nav L_NAV SPACE &kp RGUI &kp RALT
+                                    &kp LALT &kp LGUI &clt L_SYM RET                             &clt_nav L_NAV SPACE &kp RGUI &ctrl_mou RCTRL L_MOU
       >;
     };
 

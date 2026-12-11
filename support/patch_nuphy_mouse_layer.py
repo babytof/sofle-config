@@ -21,15 +21,16 @@ import yaml
 
 Cell = Union[str, Dict[str, Any]]
 
-BASE_K56 = 52
+BASE_K57 = 57  # pouce droit extérieur : Ctrl (hold) / toggle Mouse (tap)
 N: Cell = {"type": "noswitch"}
 
 LOCK = {"t": "$$mdi:lock-outline$$", "type": "ghost"}
-ALT_MOU = {
+CTRL_MOU = {
     "t": "$$mdi:lock-outline$$",
-    "h": "$$mdi:apple-keyboard-option$$",
+    "h": "$$mdi:apple-keyboard-control$$",
     "type": "held",
 }
+ALT_KEY = {"t": "$$mdi:apple-keyboard-option$$", "type": "held"}
 SPD = lambda label: {"t": label, "type": "held"}
 MMV = lambda arrow: {"t": "$$mdi:mouse$$", "h": arrow}
 STEP = lambda arrow: {"t": "$$mdi:mouse$$", "h": f"1{arrow}"}
@@ -90,12 +91,12 @@ MOUSE_BINDINGS: List[Cell] = [
     NONE_KEY,
     N,
     N,
-    ALT_MOU,
+    ALT_KEY,
     NONE_KEY,
     NONE_KEY,
     LCLK,
     RCLK,
-    NONE_KEY,
+    CTRL_MOU,
     N,
     N,
 ]
@@ -110,8 +111,8 @@ def patch(data: Dict[str, Any]) -> None:
         return
 
     base = layers.get("Base")
-    if isinstance(base, list) and BASE_K56 < len(base):
-        base[BASE_K56] = dict(ALT_MOU)
+    if isinstance(base, list) and BASE_K57 < len(base):
+        base[BASE_K57] = dict(CTRL_MOU)
 
     if len(MOUSE_BINDINGS) != 60:
         print(

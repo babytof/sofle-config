@@ -367,10 +367,10 @@ parse_config:
       }
     "&mo L_FUN": { t: "$$mdi:numeric-3-box-multiple-outline$$" }
     "&mo L_ADJ": { t: "$$mdi:numeric-5-box-multiple-outline$$" }
-    "&alt_mou LALT L_MOU":
+    "&ctrl_mou RCTRL L_MOU":
       {
         t: "$$mdi:lock-outline$$",
-        h: "$$mdi:apple-keyboard-option$$",
+        h: "$$mdi:apple-keyboard-control$$",
         type: "held",
       }
     "&mo L_SPD05": { t: "×½", type: "held" }
